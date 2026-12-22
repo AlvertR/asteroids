@@ -12,7 +12,7 @@ namespace Asteroids
             FPS = fps;
             Status = GameStatus.Start;
             DeltaTime = 0;
-            Player = new Player(200, 200, 40, 40);
+            Player = new Player(200, 200, 40, 60, 180);
         }
         public int HeightWindow { get; private set; }
         public int WidthWindow { get; private set; }
@@ -56,6 +56,8 @@ namespace Asteroids
                 case GameStatus.Playing:
                 case GameStatus.Paused:
                     Player.Draw();
+                    if(Status == GameStatus.Paused)
+                        Raylib.DrawText("Pausa", 0, 0, 34, Color.White);
                     break;
                 case GameStatus.GameOver:
                     Raylib.DrawText("Fin del juego", 0, 0, 34, Color.White);
@@ -73,6 +75,7 @@ namespace Asteroids
                 case GameStatus.Start:
                     break;
                 case GameStatus.Playing:
+                    Player.Move(DeltaTime);
                     break;
                 case GameStatus.Paused:
                     break;
